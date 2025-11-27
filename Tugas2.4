@@ -1,0 +1,24 @@
+siswa = [
+	['Alice', [85, 90, 88]],
+	['Bob', [78, 82, 85]],
+	['Charlie', [92, 88, 90]]
+]
+
+print('rata rata nilai siswa')
+rata_rata = []
+total_rata_rata = 0
+for nama, nilai in siswa:
+	jumlah = sum(nilai) / 3
+	rata_rata.append ((nama, jumlah))
+	total_rata_rata += jumlah
+	print (nama, jumlah)
+	
+print('\nnilai siswa tertinggi')
+value = max(rata_rata)
+print (value)
+
+print('\nnilai rata rata kelas')
+y = total_rata_rata / 3
+print(y)
+	
+	

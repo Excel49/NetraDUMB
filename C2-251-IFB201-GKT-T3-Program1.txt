@@ -1,0 +1,157 @@
+PROGRAM TUGAS_GKT_BAGIAN_1;
+
+USES Crt, Graph;
+
+VAR
+  gd, gm: SmallInt;
+  x1, y1, x2, y2: Integer;
+
+PROCEDURE Garis_1_Putpixel(x_1, y_1, x_2, y_2, warna: Integer);
+VAR
+  x, y: Integer;
+  m, c: Real;
+  dx, dy: Integer;
+BEGIN
+  SetColor(warna);
+  OutTextXY(10, y_1, 'Garis 1: Persamaan (putpixel)');
+
+  dx := x_2 - x_1;
+  dy := y_2 - y_1;
+
+  m := dy / dx;
+  c := y_1 - m * x_1;
+
+  FOR x := x_1 TO x_2 DO
+  BEGIN
+    y := Round(m * x + c);
+    PutPixel(x, y, warna);
+  END;
+END;
+
+PROCEDURE Garis_2_Bawaan(x_1, y_1, x_2, y_2, warna: Integer);
+BEGIN
+  SetColor(warna);
+  OutTextXY(10, y_1, 'Garis 2: Prosedur Bawaan (line)');
+
+  Line(x_1, y_1, x_2, y_2);
+END;
+
+PROCEDURE Garis_3_DDA(x_1, y_1, x_2, y_2, warna: Integer);
+VAR
+  dx, dy, steps: Integer;
+  x_inc, y_inc, x, y: Real;
+  i: Integer;
+BEGIN
+  SetColor(warna);
+  OutTextXY(10, y_1, 'Garis 3: Algoritma DDA');
+
+  dx := x_2 - x_1;
+  dy := y_2 - y_1;
+
+  if (Abs(dx) > Abs(dy)) then
+     steps := Abs(dx)
+  else
+     steps := Abs(dy);
+
+  x_inc := dx / steps;
+  y_inc := dy / steps;
+
+  x := x_1;
+  y := y_1;
+
+  FOR i := 1 TO steps DO
+  BEGIN
+    PutPixel(Round(x), Round(y), warna);
+    x := x + x_inc;
+    y := y + y_inc;
+  END;
+END;
+
+PROCEDURE Garis_4_Bresenham(x1, y1, x2, y2, warna: Integer);
+VAR
+  x, y, dx, dy, p, i: Integer;
+  const1, const2: Integer;
+  incx, incy: Integer;
+BEGIN
+  SetColor(warna);
+  OutTextXY(10, y1, 'Garis 4: Algoritma Bresenham');
+
+  dx := x2 - x1;
+  dy := y2 - y1;
+
+  if (dx < 0) then incx := -1 else incx := 1;
+  if (dy < 0) then incy := -1 else incy := 1;
+
+  dx := Abs(dx);
+  dy := Abs(dy);
+
+  x := x1;
+  y := y1;
+  PutPixel(x, y, warna);
+
+  if (dx > dy) then
+  begin
+    p := 2 * dy - dx;
+    const1 := 2 * dy;
+    const2 := 2 * (dy - dx);
+    for i := 0 to dx - 1 do
+    begin
+      x := x + incx;
+      if (p < 0) then
+        p := p + const1
+      else
+      begin
+        y := y + incy;
+        p := p + const2;
+      end;
+      PutPixel(x, y, warna);
+    end;
+  end
+  else
+  begin
+    p := 2 * dx - dy;
+    const1 := 2 * dx;
+    const2 := 2 * (dx - dy);
+    for i := 0 to dy - 1 do
+    begin
+      y := y + incy;
+      if (p < 0) then
+        p := p + const1
+      else
+      begin
+        x := x + incx;
+        p := p + const2;
+      end;
+      PutPixel(x, y, warna);
+    end;
+  end;
+END;
+
+BEGIN
+  gd := Detect;
+  InitGraph(gd, gm, 'C:\TP\BGI');
+
+  if GraphResult <> grOk then
+  begin
+     Writeln('Error: Gagal inisialisasi mode grafis.');
+     Writeln('Pastikan path BGI (C:\TP\BGI) sudah benar.');
+     Halt(1);
+  end;
+
+  SetBkColor(White);
+  ClearDevice;
+
+  x1 := 180; y1 := 210;
+  x2 := 240; y2 := 100;
+
+  Garis_1_Putpixel(x1, y1, x2, y2, Blue);
+
+  Garis_2_Bawaan(x1, y1 + 150, x2, y2 + 150, Green);
+
+  Garis_3_DDA(x1, y1 + 280, x2, y2 + 280, Red);
+
+  Garis_4_Bresenham(x1, y1 + 390, x2, y2 + 390, Brown);
+
+  ReadKey;
+  CloseGraph;
+END.
