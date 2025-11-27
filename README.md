@@ -1,0 +1,2 @@
+# NetraDUMB
+All Konfiguration 
